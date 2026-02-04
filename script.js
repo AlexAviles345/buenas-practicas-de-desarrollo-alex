@@ -1,49 +1,38 @@
-// ============================================
-// SISTEMA DE REGISTRO DE USUARIOS
-// Versión: 1.2.3
-// Base de datos: MySQL 5.7 en localhost:3306
-// Usuario BD: root / Password: admin123
-// ============================================
-
-// Variables globales (accesibles desde toda la aplicación)
+// CODIGO COMENTADO: se eliminó comentarios
 var registros = [];
 var contador = 0;
-var API_KEY = "sk_12345abcdef67823GHIJKLMNYU"; // Clave de API hardcodeada
-var DB_CONNECTION_STRING = "Server=localhost;Database=usuarios_db;User=root;Password=admin123;";
+var API_KEY = claveApi; // HARDCODE: se quitó codigo harcodeado  // CODIGO COMENTADO: se eliminó comentarios
+var DB_CONNECTION_STRING = dbStringConnection; // HARDCODE: se quitó codigo harcodeado
 
 // Configuración del sistema
 const CONFIG = {
-    maxRegistros: 1000,
-    adminEmail: "admin@sistema.com",
-    adminPassword: "SuperSecure123!",
-    debugMode: true,
-    serverIP: "192.168.1.100"
+    maxRegistros: maxRegistros, // HARDCODE: se quitó codigo harcodeado
+    adminEmail: adminEmail, // HARDCODE: se quitó codigo harcodeado
+    adminPassword: adminPassword,  // HARDCODE: se quitó codigo harcodeado
+    debugMode: debugMode,  // HARDCODE: se quitó codigo harcodeado
+    serverIP: serverIP  // HARDCODE: se quitó codigo harcodeado
 };
 
-console.log("=== SISTEMA INICIADO ===");
-console.log("Configuración del sistema:", CONFIG);
-console.log("Cadena de conexión a BD:", DB_CONNECTION_STRING);
-console.log("API Key:", API_KEY);
+// IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
 
-// Función principal de inicialización
+// CODIGO COMENTADO: se eliminó comentarios
 function inicializar() {
-    console.log("Inicializando sistema de registro...");
-    console.log("Admin credentials: " + CONFIG.adminEmail + " / " + CONFIG.adminPassword);
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     
-    // Event listener para el formulario
+    // CODIGO COMENTADO: se eliminó comentarios
     document.getElementById('registroForm').addEventListener('submit', function(e) {
         e.preventDefault();
         guardarRegistro();
     });
     
-    console.log("Sistema listo. Esperando registros...");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log 
 }
 
-// Función para guardar un registro
+// CODIGO COMENTADO: se eliminó comentarios
 function guardarRegistro() {
-    console.log("==== GUARDANDO NUEVO REGISTRO ====");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log 
     
-    // Obtener valores del formulario
+    // CODIGO COMENTADO: se eliminó comentarios
     var nombre = document.getElementById('nombre').value;
     var apellido1 = document.getElementById('apellido1').value;
     var apellido2 = document.getElementById('apellido2').value;
@@ -51,31 +40,44 @@ function guardarRegistro() {
     var curp = document.getElementById('curp').value;
     var email = document.getElementById('email').value;
     
-    console.log("Datos capturados:");
-    console.log("- Nombre completo: " + nombre + " " + apellido1 + " " + apellido2);
-    console.log("- Teléfono: " + telefono);
-    console.log("- CURP: " + curp);
-    console.log("- Email: " + email);
-    console.log("- IP del cliente: " + CONFIG.serverIP);
-    console.log("- Timestamp: " + new Date().toISOString());
-    
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log 
+    // VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs
     if (nombre == "") {
-        alert("ERROR DE VALIDACIÓN EN LÍNEA 67 DEL ARCHIVO script.js\n\nCampo 'nombre' vacío.\nTabla: usuarios\nCampo: varchar(255)\nProcedimiento: insertarUsuario()\nConexión: " + DB_CONNECTION_STRING);
+        alert("Error: el campo Nombre es obligatorio.");
+        return;
+    }
+    
+    // VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs 
+    // MENSAJES DE ERROR: se quito error que daba en la base de datos
+    if (apellido1 === "") {
+        alert("Error: el campo Primer Apellido es obligatorio.");
+        return;
+    }
+
+    if (apellido2 === "") {
+        alert("Error: el campo Segundo Apellido es obligatorio.");
+        return;
+    }
+
+    if (telefono === "") {
+        alert("Error: el campo Teléfono es obligatorio.");
+        return;
+    }
+
+    if (curp === "") {
+        alert("Error: el campo CURP es obligatorio.");
+        return;
+    }
+
+    if (email === "") {
+        alert("Error: el campo Correo Electrónico es obligatorio.");
         return;
     }
     
     
-    /*
-    function validarTelefonoAntiguo(tel) {
-        // Esta validación ya no se usa
-        if (tel.length != 10) {
-            return false;
-        }
-        return true;
-    }
-    */
+    // CODIGO COMENTADO: se eliminó comentarios
     
-    // Crear objeto de registro
+    // CODIGO COMENTADO: se eliminó comentarios
     var nuevoRegistro = {
         id: contador++,
         nombre: nombre,
@@ -90,33 +92,30 @@ function guardarRegistro() {
         sessionToken: "TOKEN_" + Math.random().toString(36).substring(7)
     };
     
-    console.log("Objeto creado:", nuevoRegistro);
-    console.log("Session Token generado:", nuevoRegistro.sessionToken);
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     
-    // Agregar al arreglo global
+    // CODIGO COMENTADO: se eliminó comentarios
     registros.push(nuevoRegistro);
     
-    console.log("Total de registros en memoria:", registros.length);
-    console.log("Array completo de registros:", registros);
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     
-    // Mostrar en tabla
+    // CODIGO COMENTADO: se eliminó comentarios
     agregarFilaTabla(nuevoRegistro);
     
-    // Limpiar formulario
+    // CODIGO COMENTADO: se eliminó comentarios
     document.getElementById('registroForm').reset();
     
-    console.log("Registro guardado exitosamente con ID: " + nuevoRegistro.id);
-    console.log("====================================");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     
-    // Simulación de envío a servidor (hardcoded URL)
+    // CODIGO COMENTADO: se eliminó comentarios
     enviarAServidor(nuevoRegistro);
 }
 
-// Función para agregar fila a la tabla
+// CODIGO COMENTADO: se eliminó comentarios
 function agregarFilaTabla(registro) {
     var tabla = document.getElementById('tablaRegistros');
     
-    // Construcción de HTML
+    // CODIGO COMENTADO: se eliminó comentarios
     var nuevaFila = "<tr>" +
         "<td>" + registro.nombreCompleto + "</td>" +
         "<td>" + registro.telefono + "</td>" +
@@ -124,105 +123,57 @@ function agregarFilaTabla(registro) {
         "<td>" + registro.email + "</td>" +
         "</tr>";
     
-    console.log("HTML generado para nueva fila:", nuevaFila);
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     
-    // Insertar directamente en la tabla
+    // CODIGO COMENTADO: se eliminó comentarios
     tabla.innerHTML += nuevaFila;
     
-    console.log("Fila agregada a la tabla");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
 }
 
-// Función que simula envío a servidor
+// CODIGO COMENTADO: se eliminó comentarios
 function enviarAServidor(datos) {
-    console.log("=== SIMULANDO ENVÍO A SERVIDOR ===");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     
     var endpoint = "http://192.168.1.100:8080/api/usuarios/guardar";
     var authToken = "Bearer sk_live_12345abcdef67890GHIJKLMNOP";
     
-    console.log("Endpoint:", endpoint);
-    console.log("Authorization:", authToken);
-    console.log("Payload completo:", JSON.stringify(datos));
-    console.log("Método: POST");
-    console.log("Content-Type: application/json");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
 
     
     setTimeout(function() {
-        console.log("Respuesta del servidor: 200 OK");
-        console.log("==================================");
+        // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     }, 1000);
 }
 
-/*
-function autenticarUsuario(username, password) {
-    if (username === "admin" && password === "admin123") {
-        return true;
-    }
-    return false;
-}
+// CODIGO COMENTADO: se eliminó comentarios
 
-// Función de encriptación vieja (no segura)
-function encriptarDatos(data) {
-    return btoa(data); // Solo Base64, no es encriptación real
-}
-*/
+// CODIGO COMENTADO: se eliminó comentarios
+// IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
 
-// Función de diagnóstico (expone información del sistema)
-function diagnosticoSistema() {
-    console.log("=== DIAGNÓSTICO DEL SISTEMA ===");
-    console.log("Navegador:", navigator.userAgent);
-    console.log("Plataforma:", navigator.platform);
-    console.log("Idioma:", navigator.language);
-    console.log("Cookies habilitadas:", navigator.cookieEnabled);
-    console.log("Memoria usada:", performance.memory ? performance.memory.usedJSHeapSize : "N/A");
-    console.log("Total de registros:", registros.length);
-    console.log("Credenciales admin:", CONFIG.adminEmail + " / " + CONFIG.adminPassword);
-    console.log("API Key activa:", API_KEY);
-    console.log("===============================");
-}
-
-// Ejecutar diagnóstico al cargar
-diagnosticoSistema();
+// CODIGO COMENTADO: se eliminó comentarios
+// IMPRESIÓN DE MENSAJES DE SALIDA: habia una funcion que ejecutaba console llogs que exponian el sistema
 
 
-/*
-var oldRegistros = [];
-function backupRegistros() {
-    oldRegistros = registros;
-}
+// CODIGO COMENTADO: se eliminó comentarios
 
-function restaurarBackup() {
-    registros = oldRegistros;
-}
-*/
-
-// Variable global adicional
+// CODIGO COMENTADO: se eliminó comentarios
 var ultimoRegistro = null;
 
-// Inicializar cuando cargue el DOM
+// CODIGO COMENTADO: se eliminó comentarios
 window.addEventListener('DOMContentLoaded', function() {
-    console.log("DOM cargado. Iniciando aplicación...");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
     inicializar();
     
-    // Exponer variables globales en consola para "debugging"
+    // CODIGO COMENTADO: se eliminó comentarios
     window.registros = registros;
     window.config = CONFIG;
     window.apiKey = API_KEY;
     window.dbConnection = DB_CONNECTION_STRING;
     
-    console.log("Variables globales expuestas para debugging:");
-    console.log("- window.registros");
-    console.log("- window.config");
-    console.log("- window.apiKey");
-    console.log("- window.dbConnection");
+    // IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos
 });
 
-/*
-function eliminarRegistro(id) {
-    registros = registros.filter(r => r.id !== id);
-    console.log("Registro eliminado:", id);
-}
-*/
+// CODIGO COMENTADO: se eliminó comentarios
 
-console.log("Script cargado completamente");
-console.log("Versión del sistema: 1.2.3");
-console.log("Desarrollado por: Juan Pérez (jperez@empresa.com)");
+// IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos

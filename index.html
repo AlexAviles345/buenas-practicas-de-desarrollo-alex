@@ -4,49 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Usuarios - Sistema Beta v1.2.3</title>
-    <!-- Bootstrap 5 CDN -->
+    <!-- HARDCODE: se eliminó codigo comentado -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- codigo viejo del diseño anterior -->
-    <!-- <style>
-        body {
-            background-color: #f0f0f0;
-        }
-        .old-header {
-            background-color: #ff6b6b;
-            color: white;
-        }
-        .deprecated-button {
-            background-color: #4ecdc4;
-        }
-    </style> -->
+    <!-- HARDCODE: se eliminó codigo comentado -->
 </head>
 <body class="bg-light">
     <div class="container py-5">
         <div class="card shadow-lg mb-4">
             <div class="card-header bg-primary text-white">
                 <h2 class="mb-0">📝 Registro de Usuarios</h2>
-                <small>Sistema de Base de Datos v1.2.3 - Puerto 8080 - MySQL 5.7</small>
+                <!-- HARDCODE: se eliminó codigo comentado 
+                 IMPRESIÓN DE MENSAJES DE SALIDA: habia console log que exponian datos -->
             </div>
             <div class="card-body">
                 <form id="registroForm">
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="nombre" class="form-label">Nombre(s)</label>
-                            <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre">
+                            <!-- VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs -->
+                            <input type="text" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,}$" class="form-control" id="nombre" placeholder="Ingresa tu nombre">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="apellido1" class="form-label">Primer Apellido</label>
-                            <input type="text" class="form-control" id="apellido1" placeholder="Primer apellido">
+                            <input type="text" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ]{2,}$" class="form-control" id="apellido1" placeholder="Primer apellido">
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="apellido2" class="form-label">Segundo Apellido</label>
-                            <input type="text" class="form-control" id="apellido2" placeholder="Segundo apellido">
+                            <!-- VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs -->
+                            <input type="text" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ]{0,}$" class="form-control" id="apellido2" placeholder="Segundo apellido">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="telefono" class="form-label">Teléfono</label>
+                            <label for="telefono" pattern="^[0-9]{10}$" class="form-label">Teléfono</label>
+                            <!-- VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs -->
                             <input type="text" class="form-control" id="telefono" placeholder="10 dígitos">
                         </div>
                     </div>
@@ -54,22 +46,17 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="curp" class="form-label">CURP</label>
-                            <input type="text" class="form-control" id="curp" placeholder="18 caracteres">
+                            <!-- VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs -->
+                            <input type="text" pattern="^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[0-9A-Z][0-9]$" maxlength="18" class="form-control" id="curp" placeholder="18 caracteres">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="email" class="form-label">Correo Electrónico</label>
-                            <input type="text" class="form-control" id="email" placeholder="ejemplo@correo.com">
+                            <!-- VALIDACIÓN DE ENTRADA: se agregaron validaciones a los inputs -->
+                            <input type="text" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" class="form-control" id="email" placeholder="ejemplo@correo.com">
                         </div>
                     </div>
 
-                    <!--
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="password" class="form-label">Contraseña</label>
-                            <input type="password" class="form-control" id="password">
-                        </div>
-                    </div>
-                    -->
+                    <!-- HARDCODE: se eliminó codigo comentado -->
 
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-primary btn-lg">
@@ -80,7 +67,7 @@
             </div>
         </div>
 
-        <!-- Tabla de registros -->
+        <!-- CODIGO COMENTADO: se eliminó comentarios -->
         <div class="mt-4">
             <div class="card shadow">
                 <div class="card-header bg-success text-white">
@@ -98,7 +85,7 @@
                                 </tr>
                             </thead>
                             <tbody id="tablaRegistros">
-                                <!-- Los registros se insertarán aquí -->
+                                <!-- CODIGO COMENTADO: se eliminó comentarios -->
                             </tbody>
                         </table>
                     </div>
@@ -107,9 +94,10 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
+    <!-- CODIGO COMENTADO: se eliminó comentarios -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Script principal -->
+    <!-- CODIGO COMENTADO: se eliminó comentarios -->
+    <script src="env.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
